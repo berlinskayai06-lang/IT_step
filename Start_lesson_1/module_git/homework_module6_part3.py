@@ -11,17 +11,17 @@
 # друга.
 
 
-my_list = ["хліб", "молоко", "яйця", "сир", "яблука"]
-friend_list = ["молоко", "банани", "яйця", "сік", "печиво"]
-
-all_products = my_list + friend_list
-print("All products:", all_products)
-
-unique_products = list(set(my_list + friend_list))
-print("Unique products:", unique_products)
-
-common_products = list(set(my_list) & set(friend_list))
-print("Common products:", common_products)
-
-only_my_products = list(set(my_list) - set(friend_list))
-print("Only my products:", only_my_products)
+# my_list = ["хліб", "молоко", "яйця", "сир", "яблука"]
+# friend_list = ["молоко", "банани", "яйця", "сік", "печиво"]
+#
+# all_products = my_list + friend_list
+# print("All products:", all_products)
+#
+# unique_products = list(set(my_list + friend_list))
+# print("Unique products:", unique_products)
+#
+# common_products = list(set(my_list) & set(friend_list))
+# print("Common products:", common_products)
+#
+# only_my_products = list(set(my_list) - set(friend_list))
+# print("Only my products:", only_my_products)
