@@ -256,3 +256,56 @@
 # ]
 
 
+logs = [
+    '192.168.1.1 – 2025-06-01T12:00:00 – "GET /home HTTP/1.1" – 200 OK',
+    '192.168.1.2 – 2025-06-01T12:01:00 – "POST /login HTTP/1.1" – 403 Forbidden',
+    '192.168.1.3 – 2025-06-01T12:02:00 – "DELETE /user/123 HTTP/1.1" – 200 OK',
+    '192.168.1.4 – 2025-06-01T12:03:00 – "GET /about HTTP/1.1" – 404 Not Found',
+    '192.168.1.1 – 2025-06-01T12:04:00 – "GET /home HTTP/1.1" – 200 OK',
+    '192.168.1.5 – 2025-06-01T12:05:00 – "POST /upload HTTP/1.1" – 500 Internal Server Error',
+]
+
+unique_urls = []
+error_logs = []
+
+get_count = 0
+post_count = 0
+delete_count = 0
+
+for log in logs:
+    ip, date, request, status = log.split(" – ")
+    method, url, version = request.strip('"').split()
+
+    print(f"IP: {ip}")
+    print(f"Date: {date}")
+    print(f"Method: {method}")
+    print(f"URL: {url}")
+    print(f"Version: {version}")
+    print(f"Status: {status}")
+    print()
+
+    if url not in unique_urls:
+        unique_urls.append(url)
+
+    if method == "GET":
+        get_count += 1
+    elif method == "POST":
+        post_count += 1
+    elif method == "DELETE":
+        delete_count += 1
+
+    if status != "200 OK":
+        error_logs.append(log)
+
+print("Unique URLs:")
+for url in unique_urls:
+    print(url)
+
+print(f"GET: {get_count}")
+print(f"POST: {post_count}")
+print(f"DELETE: {delete_count}")
+
+print("Error logs:")
+for log in error_logs:
+    print(log)
+
