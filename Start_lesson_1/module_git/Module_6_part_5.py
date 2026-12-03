@@ -109,44 +109,150 @@
 # 6. видалити студента
 # 7. вихід
 
+#
+#
+# students = []
+#
+# while True:
+#     print("""
+# --- Menu ---
+# 1. Add student
+# 2. Show all students
+# 3. Find student
+# 4. Add grade
+# 5. Show average grade
+# 6. Delete student
+# 7. Exit
+# """)
+#
+#     choice = input("Choose an option: ")
+#
+#     if choice == "1":
+#         student = {
+#             "name": input("Enter name: ").strip().title(),
+#             "surname": input("Enter surname: ").strip().title(),
+#             "age": int(input("Enter age: ")),
+#             "specialty": input("Enter specialty: "),
+#             "grades": []}
+#
+#         students.append(student)
+#         print("Student added")
+#
+#     elif choice == "2":
+#         for student in students:
+#             print("Name:", student["name"])
+#             print("Surname:", student["surname"])
+#             print("Age:", student["age"])
+#             print("Specialty:", student["specialty"])
+#             print("Grades:", student["grades"])
+#
+#     elif choice in ["3", "4", "5", "6"]:
+#         surname = input("Enter surname: ").strip().title()
+#
+#         for student in students:
+#             if student["surname"] == surname:
+#
+#                 if choice == "3":
+#                     print(student)
+#
+#                 elif choice == "4":
+#                     grade = int(input("Enter grade: "))
+#                     student["grades"].append(grade)
+#                     print("Grade added")
+#
+#                 elif choice == "5":
+#                     grades = student["grades"]
+#
+#                     if grades:
+#                         print("Average grade:", sum(grades) / len(grades))
+#                     else:
+#                         print("No grades yet")
+#
+#                 elif choice == "6":
+#                     students.remove(student)
+#                     print("Student deleted")
+#
+#                 break
+#         else:
+#             print("Student not found")
+#
+#     elif choice == "7":
+#         print("Goodbye!")
+#         break
+#
+#     else:
+#         print("Invalid option")
 
-students = []
 
-while True:
-    print("""
---- Menu ---
-1. Add student
-2. Show all students
-3. Find student
-4. Add grade
-5. Show average grade
-6. Delete student
-7. Exit
-""")
+#task_4
+# Реалізуйте алгоритм бінарного пошуку.
+# У вас є великий список слів відсортованих за
+# алфавітом та слово яке треба в ньому знайти.
+# Спочатку подивіться в середину списку.
+# ● якщо ваше слово знаходиться раніше в списку, то
+# далі дивіться в першу половину списку
+# ● якщо пізніше – дивіться в другу половину
+# Продовжуйте поки або не знайдете слово, або не
+# закінчиться сам список
+# Список слів
+# Слова можна перевіряти яке знаходиться раніше по
+# алфавіту, ось так
+# if word1 < word2:
 
-    choice = input("Choose an option: ")
+#
+# words = [
+#     "абрикос",
+#     "банан",
+#     "виноград",
+#     "груша",
+#     "кавун",
+#     "лимон",
+#     "мандарин",
+#     "персик",
+#     "слива",
+#     "яблуко",
+# ]
+#
+# search_word = input("Enter a word: ").lower().strip()
+#
+# left = 0
+# right = len(words) - 1
+#
+# while left <= right:
+#
+#     middle = (left + right) // 2
+#
+#     if words[middle] == search_word:
+#         print(f"Word found! Index: {middle}")
+#         break
+#
+#     elif search_word < words[middle]:
+#         right = middle - 1
+#
+#     else:
+#         left = middle + 1
+#
+# else:
+#     print("Word not found")
 
-    if choice == "1":
-        student = {
-            "name": input("Enter name: ").strip().title(),
-            "surname": input("Enter surname: ").strip().title(),
-            "age": int(input("Enter age: ")),
-            "specialty": input("Enter specialty: "),
-            "grades": []}
-
-
-        students.append(student)
-        print("Student added")
-
-            elif choice == "2":
-
-                for student in students:
-                    print("Name:", student["name"])
-                    print("Surname:", student["surname"])
-                    print("Age:", student["age"])
-                    print("Specialty:", student["specialty"])
-                    print("Grades:", student["grades"])
-
-
+#task_5
+# Є список з логами веб-сервісу у форматі
+# [ІР-адреса] – [дата/час] – “[метод] [URL] [HTTPверсія]” – [статус]
+# ● розбийте усі логи на складові чаастини
+# ● виведіть унікальні URL адреси на які робились
+# запити
+# ● скільки було зроблено запитів з методом POST GET
+# та DELETE
+# ● виведіть ті логи які закінчились помилкою(статус не
+# 200 OK)
+# Посилання на логи
+# logs = [
+#     '192.168.1.1 – 2025-06-01T12:00:00 – "GET /home HTTP/1.1" – 200 OK',
+#     '192.168.1.2 – 2025-06-01T12:01:00 – "POST /login HTTP/1.1" – 403 Forbidden',
+#     '192.168.1.3 – 2025-06-01T12:02:00 – "DELETE /user/123 HTTP/1.1" – 200 OK',
+#     '192.168.1.4 – 2025-06-01T12:03:00 – "GET /about HTTP/1.1" – 404 Not Found',
+#     '192.168.1.1 – 2025-06-01T12:04:00 – "GET /home HTTP/1.1" – 200 OK',
+#     '192.168.1.5 – 2025-06-01T12:05:00 – "POST /upload HTTP/1.1" – 500 Internal Server Error',
+# ]
 
 
