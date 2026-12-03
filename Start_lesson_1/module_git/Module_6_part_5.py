@@ -138,5 +138,15 @@ while True:
         students.append(student)
         print("Student added")
 
+            elif choice == "2":
+
+                for student in students:
+                    print("Name:", student["name"])
+                    print("Surname:", student["surname"])
+                    print("Age:", student["age"])
+                    print("Specialty:", student["specialty"])
+                    print("Grades:", student["grades"])
+
+
 
 
