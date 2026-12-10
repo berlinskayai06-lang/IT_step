@@ -145,3 +145,201 @@
 # ● якщо користувач хоче видалити пісню якої
 # немає в плейлисту, то вивести повідомлення
 # про це
+#
+# import random
+#
+#
+# def show_options() -> None:
+#     print("\n1. Show playlist")
+#     print("2. Add song")
+#     print("3. Remove song")
+#     print("4. Find songs")
+#     print("5. Shuffle playlist")
+#     print("6. Exit")
+#
+#
+# def show_playlist(playlist: list[str]) -> None:
+#     if not playlist:
+#         print("Playlist is empty")
+#         return
+#
+#     print("Playlist:")
+#
+#     for song in playlist:
+#         print(f"    {song}")
+#
+#
+# def get_song() -> str:
+#     song = input("Enter song name: ").strip().lower()
+#     return song
+#
+#
+# def add_song(playlist: list[str], song: str) -> None:
+#     if song in playlist:
+#         print("Song already exists")
+#     else:
+#         playlist.append(song)
+#         print("Song added")
+#
+#
+# def remove_song(playlist: list[str], song: str) -> None:
+#     if song in playlist:
+#         playlist.remove(song)
+#         print("Song removed")
+#     else:
+#         print("Song not found")
+#
+#
+# def find_songs(playlist: list[str], part: str) -> list[str]:
+#     found_songs = []
+#
+#     for song in playlist:
+#         if part.lower() in song.lower():
+#             found_songs.append(song)
+#
+#     return found_songs
+#
+#
+# def shuffle_playlist(playlist: list[str]) -> None:
+#     random.shuffle(playlist)
+#     print("Playlist shuffled")
+#
+#
+# playlist = []
+#
+# while True:
+#     show_options()
+#     choice = input("Choose an option: ").strip()
+#
+#     if choice == "1":
+#         show_playlist(playlist)
+#
+#     elif choice == "2":
+#         song = get_song()
+#         add_song(playlist, song)
+#
+#     elif choice == "3":
+#         song = get_song()
+#         remove_song(playlist, song)
+#
+#     elif choice == "4":
+#         part = get_song()
+#         found_songs = find_songs(playlist, part)
+#         show_playlist(found_songs)
+#
+#     elif choice == "5":
+#         shuffle_playlist(playlist)
+#
+#     elif choice == "6":
+#         print("Goodbye!")
+#         break
+#
+#     else:
+#         print("Invalid option")
+
+#task_5
+# Додайте до попереднього завдання опцію: показати
+# плейлист в алфавітному порядку
+# Оригінальний порядок пісень в самому списку при
+# цьому не повинен змінюватись
+#
+# import random
+#
+#
+# def show_options() -> None:
+#     print("\n1. Show playlist")
+#     print("2. Add song")
+#     print("3. Remove song")
+#     print("4. Find songs")
+#     print("5. Shuffle playlist")
+#     print("6. Show sorted playlist")
+#     print("7. Exit")
+#
+#
+# def show_playlist(playlist: list[str]) -> None:
+#     if not playlist:
+#         print("Playlist is empty")
+#         return
+#
+#     print("Playlist:")
+#
+#     for song in playlist:
+#         print(f"    {song}")
+#
+#
+# def get_song() -> str:
+#     song = input("Enter song name: ").strip().lower()
+#     return song
+#
+#
+# def add_song(playlist: list[str], song: str) -> None:
+#     if song in playlist:
+#         print("Song already exists")
+#     else:
+#         playlist.append(song)
+#         print("Song added")
+#
+#
+# def remove_song(playlist: list[str], song: str) -> None:
+#     if song in playlist:
+#         playlist.remove(song)
+#         print("Song removed")
+#     else:
+#         print("Song not found")
+#
+#
+# def find_songs(playlist: list[str], part: str) -> list[str]:
+#     found_songs = []
+#
+#     for song in playlist:
+#         if part.lower() in song.lower():
+#             found_songs.append(song)
+#
+#     return found_songs
+#
+#
+# def shuffle_playlist(playlist: list[str]) -> None:
+#     random.shuffle(playlist)
+#     print("Playlist shuffled")
+#
+#
+# # New function
+# def show_sorted_playlist(playlist: list[str]) -> None:
+#     sorted_playlist = sorted(playlist)
+#     show_playlist(sorted_playlist)
+#
+#
+# playlist = []
+#
+# while True:
+#     show_options()
+#     choice = input("Choose an option: ").strip()
+#
+#     if choice == "1":
+#         show_playlist(playlist)
+#
+#     elif choice == "2":
+#         song = get_song()
+#         add_song(playlist, song)
+#
+#     elif choice == "3":
+#         song = get_song()
+#         remove_song(playlist, song)
+#
+#     elif choice == "4":
+#         part = get_song()
+#         found_songs = find_songs(playlist, part)
+#         show_playlist(found_songs)
+#
+#     elif choice == "5":
+#         shuffle_playlist(playlist)
+#
+#     elif choice == "6":
+#         show_sorted_playlist(playlist)
+#
+#     elif choice == "7":
+#         print("Goodbye!")
+#         break
+#
+#     else:
+#         print("Invalid option")
