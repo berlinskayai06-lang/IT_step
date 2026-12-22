@@ -22,3 +22,25 @@ def is_palindrome(text: str) -> bool:
     text = remove_punctuation(text)
     text = text.lower().replace(" ", "")
     return text == text[::-1]
+
+
+if __name__ == "__main__":
+    print("Available functions:")
+    print("remove_punctuation")
+    print("count_vowels")
+    print("is_palindrome")
+
+    function = input("Enter the function name: ")
+    text = input("Enter a string: ")
+
+    if function == "remove_punctuation":
+        print(remove_punctuation(text))
+
+    elif function == "count_vowels":
+        print(count_vowels(text))
+
+    elif function == "is_palindrome":
+        print(is_palindrome(text))
+
+    else:
+        print("Function not found!")
